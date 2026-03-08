@@ -622,78 +622,234 @@
             }
         }
 
-        // 塔罗牌数据
+        // 塔罗牌数据 - 22张大阿卡纳牌（专业版）
         const tarotCards = [
-            { emoji: '🌞', name: '太阳', meaning: '光明、成功、活力' },
-            { emoji: '🌙', name: '月亮', meaning: '直觉、梦境、神秘' },
-            { emoji: '⭐', name: '星星', meaning: '希望、灵感、指引' },
-            { emoji: '⚡', name: '闪电', meaning: '突变、启示、能量' },
-            { emoji: '🌊', name: '海洋', meaning: '情感、深度、流动' }
+            { 
+                emoji: '0️⃣', 
+                name: '愚人', 
+                meaning: '新的开始、冒险、纯真、信任',
+                keywords: '新起点、冒险、信任、自由',
+                description: '愚人代表着新的开始和无限可能。他鼓励你跳出舒适区，勇敢地踏上未知的旅程。'
+            },
+            { 
+                emoji: 'Ⅰ', 
+                name: '魔术师', 
+                meaning: '创造力、意志力、显化、能力',
+                keywords: '创造、显化、能力、行动',
+                description: '魔术师拥有将想法变为现实的能力。你拥有所有需要的资源和技能，只需行动起来。'
+            },
+            { 
+                emoji: 'Ⅱ', 
+                name: '女祭司', 
+                meaning: '直觉、潜意识、神秘、内在智慧',
+                keywords: '直觉、智慧、神秘、内在',
+                description: '女祭司邀请你倾听内心的声音。答案不在外界，而在你深处的直觉中。'
+            },
+            { 
+                emoji: 'Ⅲ', 
+                name: '皇后', 
+                meaning: '丰饶、母性、创造力、滋养',
+                keywords: '丰饶、创造、滋养、享受',
+                description: '皇后象征着丰盛和创造力。这是享受生活、培养关系和创造美好事物的时刻。'
+            },
+            { 
+                emoji: 'Ⅳ', 
+                name: '皇帝', 
+                meaning: '权威、结构、稳定、父性',
+                keywords: '权威、稳定、结构、控制',
+                description: '皇帝代表秩序和稳定。建立坚实的基础，用理性和纪律来实现你的目标。'
+            },
+            { 
+                emoji: 'Ⅴ', 
+                name: '教皇', 
+                meaning: '传统、信仰、教育、精神指引',
+                keywords: '传统、信仰、教导、智慧',
+                description: '教皇指向传统智慧和教导。寻求导师的建议，或遵循经过验证的方法。'
+            },
+            { 
+                emoji: 'Ⅵ', 
+                name: '恋人', 
+                meaning: '爱情、选择、和谐、结合',
+                keywords: '爱情、选择、和谐、关系',
+                description: '恋人代表重要的关系和选择。跟随你的心，做出符合你价值观的决定。'
+            },
+            { 
+                emoji: 'Ⅶ', 
+                name: '战车', 
+                meaning: '意志力、胜利、决心、控制',
+                keywords: '胜利、意志、决心、前进',
+                description: '战车象征通过意志力取得胜利。保持专注，克服障碍，你将达成目标。'
+            },
+            { 
+                emoji: 'Ⅷ', 
+                name: '力量', 
+                meaning: '勇气、耐心、内在力量、同情',
+                keywords: '勇气、耐心、力量、温柔',
+                description: '力量不是强制，而是温柔的坚持。用耐心和勇气驯服你内心的野兽。'
+            },
+            { 
+                emoji: 'Ⅸ', 
+                name: '隐士', 
+                meaning: '内省、独处、寻找真理、智慧',
+                keywords: '独处、内省、智慧、寻找',
+                description: '隐士邀请你退后一步，独自思考。在寂静中，你会找到真正的答案。'
+            },
+            { 
+                emoji: 'Ⅹ', 
+                name: '命运之轮', 
+                meaning: '变化、周期、命运、转折点',
+                keywords: '变化、命运、转折、周期',
+                description: '命运之轮在转动，变化即将发生。顺应周期，抓住转折点的机会。'
+            },
+            { 
+                emoji: 'Ⅺ', 
+                name: '正义', 
+                meaning: '公正、平衡、真理、因果',
+                keywords: '公正、平衡、真理、因果',
+                description: '正义要求公正和诚实。你的行为将产生相应的结果，做出道德的选择。'
+            },
+            { 
+                emoji: 'Ⅻ', 
+                name: '倒吊人', 
+                meaning: '牺牲、暂停、新视角、放手',
+                keywords: '牺牲、暂停、视角、放手',
+                description: '倒吊人邀请你暂停和反思。有时候放手和等待，比强行行动更有智慧。'
+            },
+            { 
+                emoji: 'ⅩⅢ', 
+                name: '死神', 
+                meaning: '结束、转变、新生、释放',
+                keywords: '结束、转变、新生、释放',
+                description: '死神不是终结，而是转变。放下过去，为新开始腾出空间。'
+            },
+            { 
+                emoji: 'ⅩⅣ', 
+                name: '节制', 
+                meaning: '平衡、调和、耐心、适度',
+                keywords: '平衡、调和、耐心、适度',
+                description: '节制教导平衡与和谐。避免极端，找到中庸之道，一切都会顺利。'
+            },
+            { 
+                emoji: 'ⅩⅤ', 
+                name: '恶魔', 
+                meaning: '束缚、诱惑、物质主义、阴影',
+                keywords: '束缚、诱惑、物质、阴影',
+                description: '恶魔揭示你的束缚和恐惧。认识到这些限制是自己加给自己的，你就可以解脱。'
+            },
+            { 
+                emoji: 'ⅩⅥ', 
+                name: '塔', 
+                meaning: '突变、觉醒、破坏、启示',
+                keywords: '突变、觉醒、破坏、启示',
+                description: '塔代表突然的变化和觉醒。虽然剧烈，但这是必要的清理，为真理腾出空间。'
+            },
+            { 
+                emoji: 'ⅩⅦ', 
+                name: '星星', 
+                meaning: '希望、灵感、宁静、指引',
+                keywords: '希望、灵感、宁静、指引',
+                description: '星星带来希望和指引。在黑暗之后，光明到来，相信你的梦想。'
+            },
+            { 
+                emoji: 'ⅩⅧ', 
+                name: '月亮', 
+                meaning: '幻觉、恐惧、潜意识、直觉',
+                keywords: '幻觉、恐惧、直觉、潜意识',
+                description: '月亮揭示隐藏的真相和恐惧。面对你的阴影，相信你的直觉。'
+            },
+            { 
+                emoji: 'ⅩⅨ', 
+                name: '太阳', 
+                meaning: '成功、喜悦、活力、清晰',
+                keywords: '成功、喜悦、活力、清晰',
+                description: '太阳带来成功和喜悦。这是充满能量和清晰的时刻，一切都明朗起来。'
+            },
+            { 
+                emoji: 'ⅩⅩ', 
+                name: '审判', 
+                meaning: '重生、觉醒、救赎、评价',
+                keywords: '重生、觉醒、救赎、评价',
+                description: '审判召唤重生和觉醒。从过去的经验中学习，迎接新的开始。'
+            },
+            { 
+                emoji: 'ⅩⅪ', 
+                name: '世界', 
+                meaning: '完成、成就、整合、圆满',
+                keywords: '完成、成就、整合、圆满',
+                description: '世界代表完成和圆满。一个周期结束，你达成了目标，准备新的旅程。'
+            }
         ];
 
-        // 占卜解读数据库
-        const tarotReadings = {
-            '太阳+月亮': {
-                general: '光明与阴影的交织，你正处于人生的重要转折点。太阳代表外在的成功与认可，月亮则揭示内心的直觉与潜意识。',
-                love: '感情中存在着表象与真实的差距。需要坦诚面对自己和对方，不要被表面的和谐蒙蔽了内心的真实感受。',
-                career: '事业上外在表现不错，但内心仍有不安。建议相信自己的直觉，同时保持积极的外在形象。',
-                advice: '在理性与感性之间找到平衡，既要有追求光明的勇气，也要有面对阴影的智慧。'
-            },
-            '太阳+星星': {
-                general: '这是极其幸运的牌组！太阳与星星的双重祝福，预示着你的愿望即将实现，成功就在前方。',
-                love: '爱情运势极佳，可能会遇到命中注定的人，或者现有感情将迎来美好的发展。',
-                career: '事业将迎来重大突破，你的努力和才华终于得到认可，升职加薪指日可待。',
-                advice: '保持乐观和信心，宇宙正在为你安排最好的结果。继续朝着自己的目标前进。'
-            },
-            '太阳+闪电': {
-                general: '巨大的能量正在聚集！太阳的稳定光芒与闪电的突变力量结合，预示着突如其来的好消息。',
-                love: '可能会有意想不到的邂逅，或者感情关系突然升温，要做好准备迎接变化。',
-                career: '事业上可能会有突然的机会或转折，保持警觉，抓住转瞬即逝的机遇。',
-                advice: '在稳定中寻求突破，不要害怕改变，有时候闪电般的改变正是你需要的。'
-            },
-            '太阳+海洋': {
-                general: '外在的光明与内在的情感深度相结合。你在保持积极形象的同时，也有着丰富的情感世界。',
-                love: '感情生活丰富多彩，既有激情也有深度，是一段能够滋养灵魂的关系。',
-                career: '工作上能够很好地平衡理性与感性，这种能力将帮助你在职场中脱颖而出。',
-                advice: '不要压抑自己的情感，让内心的海洋与外在的光芒和谐共存。'
-            },
-            '月亮+星星': {
-                general: '直觉与希望的结合。月亮增强你的第六感，星星给予你前进的希望，这是灵性成长的时期。',
-                love: '相信你的直觉，它正在指引你找到真爱。如果感觉不对，那就是真的不对。',
-                career: '跟随内心的指引，即使前路看似模糊，你的直觉会带你走向正确的方向。',
-                advice: '在迷茫时仰望星空，希望永远存在。相信你的梦境和直觉，它们包含着重要的信息。'
-            },
-            '月亮+闪电': {
-                general: '潜意识中的突变正在发生。可能会经历一段混乱但充满启示的时期，这是成长的必经之路。',
-                love: '感情中可能会有突然的领悟或变化，真相即将浮出水面，做好准备面对。',
-                career: '事业上可能会遇到意料之外的挑战，但这正是突破自我限制的机会。',
-                advice: '拥抱变化，即使在黑暗中也有闪电照亮前路。相信直觉，它比你想象的更准。'
-            },
-            '月亮+海洋': {
-                general: '深度的情感与直觉的融合。这是一个探索内心世界的时期，你的情感深度将给你带来独特的洞察。',
-                love: '感情进入深度连接的阶段，灵魂伴侣的能量很强，珍惜这段深刻的关系。',
-                career: '适合从事需要同理心和直觉的工作，你的情感智慧是最大的优势。',
-                advice: '允许自己深入情感的海洋，在那里你会找到真正的答案。'
-            },
-            '星星+闪电': {
-                general: '希望之光伴随着突变的力量。你的愿望可能以一种意想不到的方式实现，保持开放的心态。',
-                love: '爱情可能会有戏剧性的发展，期待已久的浪漫可能突然降临。',
-                career: '事业上的突破可能来得突然，但正是你长期努力的结果，准备好迎接成功。',
-                advice: '相信奇迹，同时准备好迎接改变。有时候最好的结果来自最意想不到的方式。'
-            },
-            '星星+海洋': {
-                general: '希望与情感的温柔结合。你的梦想与内心深处的渴望正在共鸣，这是实现心愿的好时机。',
-                love: '浪漫而富有灵性的爱情正在靠近，这段感情将滋养你的灵魂。',
-                career: '追随内心的热情去工作，成功会自然而然地到来。',
-                advice: '让希望引领你穿越情感的海洋，相信美好的事物正在向你靠近。'
-            },
-            '闪电+海洋': {
-                general: '情感的深度与突变的力量相遇。可能会有强烈的情感体验或顿悟，这将改变你看待事物的方式。',
-                love: '感情生活可能会有剧烈的波动，但这正是清理旧能量、迎接新开始的时机。',
-                career: '事业上可能会有情感驱动的重大决定，相信你的感受，它们指引着正确的方向。',
-                advice: '允许情感的浪潮冲刷你，在风暴之后是平静和新生。'
+        // 专业塔罗解读数据库 - 基于22张大阿卡纳牌
+        function generateReading(card1, card2, question) {
+            const readings = {
+                // 愚人组合
+                '愚人+魔术师': '新的开始遇上无限创造力。这是启动新项目的绝佳时机，你拥有所有需要的资源和能力。勇敢地迈出第一步，世界将为你让路。',
+                '愚人+女祭司': '冒险与直觉的结合。在踏上新旅程之前，先倾听内心的声音。你的直觉会指引你避开危险，找到正确的道路。',
+                '愚人+皇后': '新的开始伴随着丰盛的能量。这是一个充满创造力和可能性的时期，享受生活，让美好自然发生。',
+                '愚人+皇帝': '新的冒险需要结构和规划。虽然要保持开放的心态，但也需要建立稳固的基础。平衡自由与责任。',
+                '愚人+教皇': '传统教导引导新的旅程。寻求智者的建议，学习前人的经验，这将帮助你避免不必要的错误。',
+                '愚人+恋人': '新的关系或重要的选择。这可能是一段新感情的开始，或是一个影响深远的决定。跟随你的心。',
+                '愚人+战车': '新的旅程充满决心和动力。你有明确的目标和强大的意志力，成功是必然的。',
+                '愚人+力量': '新的开始需要勇气和耐心。用温柔而坚定的方式面对挑战，相信自己的能力。',
+                '愚人+隐士': '在行动之前需要内省。暂停一下，寻找内在的指引，然后再踏上旅程。',
+                '愚人+命运之轮': '命运的转折带来新的开始。顺应变化，抓住这个转折点的机会。',
+                '愚人+正义': '新的开始需要公正和诚实。确保你的决定是基于真理和道德，这将带来最好的结果。',
+                '愚人+倒吊人': '新的视角带来转变。放下旧有的观念，从新的角度看问题，你会发现新的可能。',
+                '愚人+死神': '结束即是新的开始。放下过去，拥抱转变，新的生命正在等待你。',
+                '愚人+节制': '新的开始需要平衡和耐心。避免极端，找到中庸之道，稳步前进。',
+                '愚人+恶魔': '新的开始可能受到束缚。识别并释放那些限制你的恐惧和依赖，真正自由。',
+                '愚人+塔': '突变带来新的觉醒。虽然可能经历剧变，但这将为你打开新的视野。',
+                '愚人+星星': '新的希望正在升起。在经历了困难之后，光明和希望正在到来。',
+                '愚人+月亮': '新的旅程充满未知。面对恐惧和幻觉，相信你的直觉会指引你。',
+                '愚人+太阳': '新的开始充满喜悦和成功。这是充满能量和积极性的时刻，勇敢前行。',
+                '愚人+审判': '重生和觉醒的时刻。从过去的经验中学习，迎接全新的自己。',
+                '愚人+世界': '一个周期的完成和新的开始。你已经准备好了，去开启新的旅程。',
+
+                // 魔术师组合
+                '魔术师+女祭司': '行动与直觉的完美结合。你既有将想法变为现实的能力，又有内在的指引。这是强大的组合。',
+                '魔术师+皇后': '创造力遇上丰盛。你的想法将带来实际的成果，享受创造的过程和结果。',
+                '魔术师+皇帝': '创造力遇上结构和权威。你的想法将得到组织和实施，成功指日可待。',
+                '魔术师+教皇': '创造力遇上传统智慧。学习前人的方法，用你的能力将其发扬光大。',
+                '魔术师+恋人': '创造力用于重要的关系。用你的能力去创造美好的感情，或做出明智的选择。',
+                '魔术师+战车': '创造力遇上决心和胜利。你有能力也有动力，成功是必然的。',
+                '魔术师+力量': '创造力遇上内在力量。用温柔而坚定的方式实现你的目标。',
+                '魔术师+隐士': '创造力需要内省。在行动之前，寻找内在的指引和智慧。',
+                '魔术师+命运之轮': '创造力遇上命运的变化。抓住转折点的机会，用你的能力创造改变。',
+                '魔术师+正义': '创造力需要公正和平衡。确保你的行动是道德的，结果将是最好的。',
+                '魔术师+倒吊人': '创造力需要新的视角。暂停一下，从不同的角度看问题，你会发现新的解决方案。',
+                '魔术师+死神': '创造力带来转变。结束旧的模式，用新的方式创造。',
+                '魔术师+节制': '创造力需要平衡和耐心。避免极端，找到中庸之道。',
+                '魔术师+恶魔': '创造力可能受到束缚。识别并释放那些限制你的恐惧，真正发挥你的能力。',
+                '魔术师+塔': '创造力带来突变。虽然可能有剧变，但这将为你打开新的视野。',
+                '魔术师+星星': '创造力遇上希望。你的梦想即将实现，保持信心和乐观。',
+                '魔术师+月亮': '创造力遇上潜意识。深入探索你的内心，你会发现无限的创造源泉。',
+                '魔术师+太阳': '创造力遇上成功和喜悦。你的想法将带来光明和成功。',
+                '魔术师+审判': '创造力带来重生。从过去的经验中学习，创造全新的未来。',
+                '魔术师+世界': '创造力带来完成和圆满。你即将完成一个重要的目标，准备新的旅程。'
+            };
+
+            const key = [card1.name, card2.name].sort().join('+');
+            return readings[key] || generateGenericReading(card1, card2, question);
+        }
+
+        // 通用解读生成
+        function generateGenericReading(card1, card2, question) {
+            const questionLower = question.toLowerCase();
+            let area = '生活';
+            
+            if (questionLower.includes('爱') || questionLower.includes('情') || questionLower.includes('恋') || questionLower.includes('婚') || questionLower.includes('桃花')) {
+                area = '感情';
+            } else if (questionLower.includes('工作') || questionLower.includes('事业') || questionLower.includes('职') || questionLower.includes('钱') || questionLower.includes('财') || questionLower.includes('薪') || questionLower.includes('业')) {
+                area = '事业';
+            } else if (questionLower.includes('健康') || questionLower.includes('病') || questionLower.includes('身体')) {
+                area = '健康';
+            } else if (questionLower.includes('学') || questionLower.includes('考') || questionLower.includes('试')) {
+                area = '学业';
             }
-        };
+
+            return `${card1.name}代表${card1.meaning}，${card2.name}象征${card2.meaning}。这两张牌的结合显示，在你的${area}方面，${card1.keywords}与${card2.keywords}正在产生重要的互动。${card1.description}同时，${card2.description}建议你保持开放的心态，相信宇宙正在为你安排最好的结果。`;
+        }
 
         let userQuestion = '';
         let selectedCards = [];
@@ -789,15 +945,14 @@
             // 显示问题
             document.getElementById('displayQuestion').textContent = userQuestion;
 
+            // 获取选中的牌
+            const selectedCardObjects = selectedCards.map(index => tarotCards[index]);
+            
             // 显示选中的牌
             const selectedCardsContainer = document.getElementById('selectedCards');
             selectedCardsContainer.innerHTML = '';
             
-            const cardNames = [];
-            selectedCards.forEach(index => {
-                const card = tarotCards[index];
-                cardNames.push(card.name);
-                
+            selectedCardObjects.forEach(card => {
                 const cardDiv = document.createElement('div');
                 cardDiv.className = 'selected-card';
                 cardDiv.innerHTML = `
@@ -808,31 +963,30 @@
                 selectedCardsContainer.appendChild(cardDiv);
             });
 
-            // 生成解读
-            const readingKey = cardNames.sort().join('+');
-            const reading = tarotReadings[readingKey] || tarotReadings['太阳+月亮']; // 默认解读
-            
-            // 根据问题类型选择解读内容
-            let readingText = '';
-            const questionLower = userQuestion.toLowerCase();
-            
-            if (questionLower.includes('爱') || questionLower.includes('情') || questionLower.includes('恋') || questionLower.includes('婚')) {
-                readingText = reading.love;
-            } else if (questionLower.includes('工作') || questionLower.includes('事业') || questionLower.includes('职') || questionLower.includes('钱') || questionLower.includes('财')) {
-                readingText = reading.career;
-            } else {
-                readingText = reading.general;
-            }
+            // 生成专业解读
+            const readingText = generateReading(selectedCardObjects[0], selectedCardObjects[1], userQuestion);
 
             // 显示解读内容
             const readingContent = document.getElementById('readingContent');
             readingContent.innerHTML = `
-                <p><strong>🔮 牌面组合：</strong>${cardNames.join(' + ')}</p>
-                <p><strong>✨ 整体运势：</strong>${reading.general}</p>
-                <p><strong>🎯 针对你的问题：</strong>${readingText}</p>
-                <p><strong>💫 塔罗建议：</strong>${reading.advice}</p>
-                <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,215,0,0.3); color: #ffd700; text-align: center;">
-                    🌟 记住，塔罗牌是指引而非宿命，你的选择创造你的未来 🌟
+                <p style="font-size: 1.2em; margin-bottom: 20px;"><strong>🔮 牌面组合：</strong><span style="color: #ffd700;">${selectedCardObjects[0].name} ${selectedCardObjects[0].emoji} + ${selectedCardObjects[1].name} ${selectedCardObjects[1].emoji}</span></p>
+                
+                <div style="background: rgba(147, 112, 219, 0.1); border-left: 4px solid #9370db; padding: 20px; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                    <p style="font-size: 1.1em; line-height: 1.8;">${readingText}</p>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <p><strong>🃏 ${selectedCardObjects[0].name}：</strong>${selectedCardObjects[0].description}</p>
+                    <p style="margin-top: 15px;"><strong>🃏 ${selectedCardObjects[1].name}：</strong>${selectedCardObjects[1].description}</p>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 20px; background: rgba(255, 215, 0, 0.1); border-radius: 10px;">
+                    <p style="color: #ffd700; font-weight: bold; margin-bottom: 10px;">💫 塔罗智慧</p>
+                    <p>塔罗牌不是预测固定的未来，而是反映你当前的能量状态和潜在可能性。真正的力量始终在你手中，你的选择和行动创造你的命运。</p>
+                </div>
+                
+                <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,215,0,0.3); color: #ffd700; text-align: center; font-size: 1.1em;">
+                    🌟 愿你找到内心的指引，创造属于自己的美好未来 🌟
                 </p>
             `;
 
