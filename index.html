@@ -317,9 +317,14 @@
             currentSpread = { type, count };
             cardsToDraw = count;
             
+            // 移除所有选中状态
             document.querySelectorAll('.spread-card').forEach(c => c.classList.remove('selected'));
-            event.currentTarget.classList.add('selected');
             
+            // 添加选中状态到被点击的元素
+            const clickedCard = event.currentTarget;
+            clickedCard.classList.add('selected');
+            
+            // 延迟切换到问题输入页面
             setTimeout(() => {
                 document.getElementById('spreadSection').classList.remove('active');
                 document.getElementById('questionSection').classList.add('active');
@@ -358,11 +363,23 @@
             
             // 显示牌面
             element.classList.add('revealed');
-            element.innerHTML = `
-                <div class="card-roman">${card.roman || card.number}</div>
-                <div class="card-title">${card.name}</div>
-                <div class="card-keyword">${card.meaning}</div>
-            `;
+            
+            // 根据牌的类型显示不同内容
+            let cardHTML = '';
+            if (card.type === 'major') {
+                cardHTML = `
+                    <div class="card-roman">${card.roman}</div>
+                    <div class="card-title">${card.name}</div>
+                    <div class="card-keyword">${card.meaning}</div>
+                `;
+            } else {
+                cardHTML = `
+                    <div class="card-roman">${card.number}</div>
+                    <div class="card-title">${card.name}</div>
+                    <div class="card-keyword">${card.meaning}</div>
+                `;
+            }
+            element.innerHTML = cardHTML;
             
             // 检查是否抽完
             if (drawnCards.length === cardsToDraw) {
