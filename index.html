@@ -369,13 +369,93 @@
             line-height: 0;
         }
 
-        .result-placeholder {
-            background: rgba(255, 215, 0, 0.1);
-            border: 2px dashed #ffd700;
-            border-radius: 15px;
-            padding: 40px;
+        /* 倒计时样式 */
+        .countdown-section {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .countdown-section.active {
+            display: block;
+        }
+
+        .countdown-title {
+            font-size: 2.5em;
             color: #ffd700;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        .countdown-timer {
+            font-size: 6em;
+            font-weight: bold;
+            color: #ff69b4;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+            margin: 40px 0;
+        }
+
+        .countdown-message {
+            font-size: 1.3em;
+            color: #b8a9c9;
+            margin-top: 20px;
+        }
+
+        .crystal-ball {
+            font-size: 8em;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 占卜结果样式 */
+        .reading-result {
+            display: none;
+            background: linear-gradient(135deg, rgba(147, 112, 219, 0.1), rgba(255, 105, 180, 0.1));
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .reading-result.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reading-result h3 {
+            color: #ffd700;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .reading-content {
+            line-height: 2;
             font-size: 1.1em;
+            color: #e8d5f7;
+        }
+
+        .reading-content p {
+            margin-bottom: 15px;
+        }
+
+        .reading-highlight {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 2px 8px;
+            border-radius: 5px;
+            color: #ffd700;
+            font-weight: bold;
         }
 
         /* 装饰元素 */
@@ -501,7 +581,15 @@
             </button>
         </div>
 
-        <!-- 第三步：结果 -->
+        <!-- 第三步：倒计时 -->
+        <div class="countdown-section" id="countdownSection">
+            <div class="crystal-ball">🔮</div>
+            <h2 class="countdown-title">✨ 正在连接神秘力量...</h2>
+            <div class="countdown-timer" id="countdownTimer">10</div>
+            <p class="countdown-message">塔罗牌正在揭示你的命运轨迹...</p>
+        </div>
+
+        <!-- 第四步：结果 -->
         <div class="result-section" id="resultSection">
             <h2>🔮 占卜结果</h2>
             
@@ -509,14 +597,9 @@
             
             <div class="selected-cards" id="selectedCards"></div>
             
-            <div class="result-placeholder">
-                <p style="font-size: 1.3em; margin-bottom: 15px;">🌟 占卜师正在解读...</p>
-                <p>请将以下信息发送给马克老王：</p>
-                <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 20px; margin-top: 15px; text-align: left;">
-                    <p><strong>问题：</strong><span id="resultQuestion"></span></p>
-                    <p style="margin-top: 10px;"><strong>抽到的牌：</strong><span id="resultCards"></span></p>
-                </div>
-                <p style="margin-top: 20px; font-size: 0.95em;">马克老王将为你进行详细的塔罗解读 🔮</p>
+            <div class="reading-result" id="readingResult">
+                <h3>🌟 塔罗指引</h3>
+                <div class="reading-content" id="readingContent"></div>
             </div>
 
             <button class="btn btn-primary" onclick="resetReading()" style="margin-top: 30px;">
@@ -547,6 +630,70 @@
             { emoji: '⚡', name: '闪电', meaning: '突变、启示、能量' },
             { emoji: '🌊', name: '海洋', meaning: '情感、深度、流动' }
         ];
+
+        // 占卜解读数据库
+        const tarotReadings = {
+            '太阳+月亮': {
+                general: '光明与阴影的交织，你正处于人生的重要转折点。太阳代表外在的成功与认可，月亮则揭示内心的直觉与潜意识。',
+                love: '感情中存在着表象与真实的差距。需要坦诚面对自己和对方，不要被表面的和谐蒙蔽了内心的真实感受。',
+                career: '事业上外在表现不错，但内心仍有不安。建议相信自己的直觉，同时保持积极的外在形象。',
+                advice: '在理性与感性之间找到平衡，既要有追求光明的勇气，也要有面对阴影的智慧。'
+            },
+            '太阳+星星': {
+                general: '这是极其幸运的牌组！太阳与星星的双重祝福，预示着你的愿望即将实现，成功就在前方。',
+                love: '爱情运势极佳，可能会遇到命中注定的人，或者现有感情将迎来美好的发展。',
+                career: '事业将迎来重大突破，你的努力和才华终于得到认可，升职加薪指日可待。',
+                advice: '保持乐观和信心，宇宙正在为你安排最好的结果。继续朝着自己的目标前进。'
+            },
+            '太阳+闪电': {
+                general: '巨大的能量正在聚集！太阳的稳定光芒与闪电的突变力量结合，预示着突如其来的好消息。',
+                love: '可能会有意想不到的邂逅，或者感情关系突然升温，要做好准备迎接变化。',
+                career: '事业上可能会有突然的机会或转折，保持警觉，抓住转瞬即逝的机遇。',
+                advice: '在稳定中寻求突破，不要害怕改变，有时候闪电般的改变正是你需要的。'
+            },
+            '太阳+海洋': {
+                general: '外在的光明与内在的情感深度相结合。你在保持积极形象的同时，也有着丰富的情感世界。',
+                love: '感情生活丰富多彩，既有激情也有深度，是一段能够滋养灵魂的关系。',
+                career: '工作上能够很好地平衡理性与感性，这种能力将帮助你在职场中脱颖而出。',
+                advice: '不要压抑自己的情感，让内心的海洋与外在的光芒和谐共存。'
+            },
+            '月亮+星星': {
+                general: '直觉与希望的结合。月亮增强你的第六感，星星给予你前进的希望，这是灵性成长的时期。',
+                love: '相信你的直觉，它正在指引你找到真爱。如果感觉不对，那就是真的不对。',
+                career: '跟随内心的指引，即使前路看似模糊，你的直觉会带你走向正确的方向。',
+                advice: '在迷茫时仰望星空，希望永远存在。相信你的梦境和直觉，它们包含着重要的信息。'
+            },
+            '月亮+闪电': {
+                general: '潜意识中的突变正在发生。可能会经历一段混乱但充满启示的时期，这是成长的必经之路。',
+                love: '感情中可能会有突然的领悟或变化，真相即将浮出水面，做好准备面对。',
+                career: '事业上可能会遇到意料之外的挑战，但这正是突破自我限制的机会。',
+                advice: '拥抱变化，即使在黑暗中也有闪电照亮前路。相信直觉，它比你想象的更准。'
+            },
+            '月亮+海洋': {
+                general: '深度的情感与直觉的融合。这是一个探索内心世界的时期，你的情感深度将给你带来独特的洞察。',
+                love: '感情进入深度连接的阶段，灵魂伴侣的能量很强，珍惜这段深刻的关系。',
+                career: '适合从事需要同理心和直觉的工作，你的情感智慧是最大的优势。',
+                advice: '允许自己深入情感的海洋，在那里你会找到真正的答案。'
+            },
+            '星星+闪电': {
+                general: '希望之光伴随着突变的力量。你的愿望可能以一种意想不到的方式实现，保持开放的心态。',
+                love: '爱情可能会有戏剧性的发展，期待已久的浪漫可能突然降临。',
+                career: '事业上的突破可能来得突然，但正是你长期努力的结果，准备好迎接成功。',
+                advice: '相信奇迹，同时准备好迎接改变。有时候最好的结果来自最意想不到的方式。'
+            },
+            '星星+海洋': {
+                general: '希望与情感的温柔结合。你的梦想与内心深处的渴望正在共鸣，这是实现心愿的好时机。',
+                love: '浪漫而富有灵性的爱情正在靠近，这段感情将滋养你的灵魂。',
+                career: '追随内心的热情去工作，成功会自然而然地到来。',
+                advice: '让希望引领你穿越情感的海洋，相信美好的事物正在向你靠近。'
+            },
+            '闪电+海洋': {
+                general: '情感的深度与突变的力量相遇。可能会有强烈的情感体验或顿悟，这将改变你看待事物的方式。',
+                love: '感情生活可能会有剧烈的波动，但这正是清理旧能量、迎接新开始的时机。',
+                career: '事业上可能会有情感驱动的重大决定，相信你的感受，它们指引着正确的方向。',
+                advice: '允许情感的浪潮冲刷你，在风暴之后是平静和新生。'
+            }
+        };
 
         let userQuestion = '';
         let selectedCards = [];
@@ -610,27 +757,46 @@
             }, 1500);
         }
 
-        // 显示结果
+        // 显示倒计时并开始占卜
         function showResult() {
             document.getElementById('cardsSection').classList.remove('active');
-            document.getElementById('resultSection').classList.add('active');
+            document.getElementById('countdownSection').classList.add('active');
             
             // 更新步骤指示器
             document.getElementById('step2').classList.remove('active');
             document.getElementById('step3').classList.add('active');
 
+            // 开始倒计时
+            let countdown = 10;
+            const timerElement = document.getElementById('countdownTimer');
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                timerElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    showReading();
+                }
+            }, 1000);
+        }
+
+        // 显示占卜结果
+        function showReading() {
+            document.getElementById('countdownSection').classList.remove('active');
+            document.getElementById('resultSection').classList.add('active');
+
             // 显示问题
             document.getElementById('displayQuestion').textContent = userQuestion;
-            document.getElementById('resultQuestion').textContent = userQuestion;
 
             // 显示选中的牌
             const selectedCardsContainer = document.getElementById('selectedCards');
             selectedCardsContainer.innerHTML = '';
             
-            let cardsText = '';
+            const cardNames = [];
             selectedCards.forEach(index => {
                 const card = tarotCards[index];
-                cardsText += `${card.name}(${card.emoji}) `;
+                cardNames.push(card.name);
                 
                 const cardDiv = document.createElement('div');
                 cardDiv.className = 'selected-card';
@@ -642,7 +808,36 @@
                 selectedCardsContainer.appendChild(cardDiv);
             });
 
-            document.getElementById('resultCards').textContent = cardsText;
+            // 生成解读
+            const readingKey = cardNames.sort().join('+');
+            const reading = tarotReadings[readingKey] || tarotReadings['太阳+月亮']; // 默认解读
+            
+            // 根据问题类型选择解读内容
+            let readingText = '';
+            const questionLower = userQuestion.toLowerCase();
+            
+            if (questionLower.includes('爱') || questionLower.includes('情') || questionLower.includes('恋') || questionLower.includes('婚')) {
+                readingText = reading.love;
+            } else if (questionLower.includes('工作') || questionLower.includes('事业') || questionLower.includes('职') || questionLower.includes('钱') || questionLower.includes('财')) {
+                readingText = reading.career;
+            } else {
+                readingText = reading.general;
+            }
+
+            // 显示解读内容
+            const readingContent = document.getElementById('readingContent');
+            readingContent.innerHTML = `
+                <p><strong>🔮 牌面组合：</strong>${cardNames.join(' + ')}</p>
+                <p><strong>✨ 整体运势：</strong>${reading.general}</p>
+                <p><strong>🎯 针对你的问题：</strong>${readingText}</p>
+                <p><strong>💫 塔罗建议：</strong>${reading.advice}</p>
+                <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,215,0,0.3); color: #ffd700; text-align: center;">
+                    🌟 记住，塔罗牌是指引而非宿命，你的选择创造你的未来 🌟
+                </p>
+            `;
+
+            // 显示结果区域
+            document.getElementById('readingResult').classList.add('active');
         }
 
         // 重新占卜
